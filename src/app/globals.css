@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f1e8;
+  --foreground: #11212d;
+  --surface: #fffdf8;
+  --surface-strong: #e8edf0;
+  --border: rgba(17, 33, 45, 0.12);
+  --brand: #1d6f72;
+  --brand-strong: #0f3c4c;
+  --brand-soft: #deece8;
+  --accent: #d8a85f;
+  --muted: #66727d;
+  --shadow: 0 24px 70px rgba(17, 33, 45, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --font-sans: "Avenir Next", "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: rgba(29, 111, 114, 0.18);
+  color: var(--brand-strong);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.page-shell {
+  background:
+    radial-gradient(circle at top left, rgba(216, 168, 95, 0.2), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(29, 111, 114, 0.18), transparent 22%),
+    linear-gradient(180deg, #f8f4ec 0%, #f5f1e8 45%, #f8fbfc 100%);
+}
+
+.section-grid {
+  background-image:
+    linear-gradient(rgba(17, 33, 45, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 33, 45, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.card-premium {
+  background: rgba(255, 253, 248, 0.82);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.hero-ring {
+  background:
+    radial-gradient(circle, rgba(216, 168, 95, 0.32) 0%, rgba(216, 168, 95, 0.05) 32%, transparent 62%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--brand-strong), var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shadow-premium {
+  box-shadow: var(--shadow);
+}
+
+.sr-only-focusable:not(:focus):not(:active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
